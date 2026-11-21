@@ -130,6 +130,8 @@ public final class FabricGameTests {
     @GameTest(maxTicks = 200)
     public void summary_codec_preserves_availability_and_retirements(GameTestHelper helper) { ViewScanGameTests.summaryCodecPreservesAvailabilityAndRetirements(helper); }
     @GameTest(maxTicks = 200)
+    public void window_crosses_page_boundary(GameTestHelper helper) { ViewScanGameTests.windowCrossesPageBoundary(helper); }
+    @GameTest(maxTicks = 200)
     public void simulation_and_nested_rollback_preserve_components(GameTestHelper helper) { NativeTransferTests.simulationAndNestedRollbackPreserveComponents(helper); }
     @GameTest(maxTicks = 200)
     public void active_menu_fill_defers_commit_synchronization(GameTestHelper helper) { NativeTransferTests.activeMenuFillDefersCommitSynchronization(helper); }
