@@ -120,6 +120,8 @@ public final class FabricGameTests implements FabricGameTest {
     @GameTest(template = "justenoughcraftingtables:empty")
     public void summaryCodecPreservesAvailabilityAndRetirements(GameTestHelper helper) { ViewScanGameTests.summaryCodecPreservesAvailabilityAndRetirements(helper); }
     @GameTest(template = "justenoughcraftingtables:empty")
+    public void windowCrossesPageBoundary(GameTestHelper helper) { ViewScanGameTests.windowCrossesPageBoundary(helper); }
+    @GameTest(template = "justenoughcraftingtables:empty")
     public void double_chest_lookup_stays_valid(GameTestHelper helper) {
         var pos = new BlockPos(2, 1, 2);
         helper.setBlock(pos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.TYPE, ChestType.LEFT));
