@@ -60,6 +60,7 @@ public final class TestRegistration {
             registry.register(JustEnoughCraftingTables.id("hidden_side_discovery_does_not_generate_loot"), StationRegressionTests::hiddenSideDiscoveryDoesNotGenerateLoot);
             registry.register(JustEnoughCraftingTables.id("large_filter_honors_scan_budget"), ViewScanGameTests::largeFilterHonorsScanBudget);
             registry.register(JustEnoughCraftingTables.id("summary_codec_preserves_availability_and_retirements"), ViewScanGameTests::summaryCodecPreservesAvailabilityAndRetirements);
+            registry.register(JustEnoughCraftingTables.id("window_crosses_page_boundary"), ViewScanGameTests::windowCrossesPageBoundary);
             registry.register(JustEnoughCraftingTables.id("simulation_and_nested_rollback_preserve_components"), NativeTransferTests::simulationAndNestedRollbackPreserveComponents);
             registry.register(JustEnoughCraftingTables.id("active_menu_fill_defers_commit_synchronization"), NativeTransferTests::activeMenuFillDefersCommitSynchronization);
             registry.register(JustEnoughCraftingTables.id("rejected_returns_rollback_entire_fill"), NativeTransferTests::rejectedReturnsRollbackEntireFill);
