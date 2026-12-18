@@ -84,6 +84,8 @@ public class FabricGameTests implements FabricGameTest {
     @GameTest(template = "justenoughcraftingtables:empty")
     public void removedRecipeCannotBeCrafted(GameTestHelper helper) { StationRegressionTests.removedRecipeCannotBeCrafted(helper); }
     @GameTest(template = "justenoughcraftingtables:empty")
+    public void changingResultCanBeCrafted(GameTestHelper helper) { StationRegressionTests.changingResultCanBeCrafted(helper); }
+    @GameTest(template = "justenoughcraftingtables:empty")
     public void fillUsesSpaceFreedByExtraction(GameTestHelper helper) { StationRegressionTests.fillUsesSpaceFreedByExtraction(helper); }
     @GameTest(template = "justenoughcraftingtables:empty")
     public void overlappingIngredientsAreAssigned(GameTestHelper helper) { StationRegressionTests.overlappingIngredientsAreAssigned(helper); }
