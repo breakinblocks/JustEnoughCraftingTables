@@ -961,8 +961,14 @@ public class StationMenu extends AbstractContainerMenu {
         if (clientSide || !(player instanceof ServerPlayer serverPlayer)) {
             return true;
         }
+        ItemStack shown = result.getItem(0);
         ItemStack expected = computeResult(serverPlayer, true);
-        if (ItemStack.matches(expected, result.getItem(0))) {
+        if (ItemStack.matches(expected, shown)) {
+            return true;
+        }
+        if (!expected.isEmpty() && ItemStack.isSameItem(expected, shown) && expected.getCount() == shown.getCount()
+                && !ItemStack.matches(expected, computeResult(serverPlayer, false))) {
+            result.setItem(0, expected);
             return true;
         }
         updateResult(true);

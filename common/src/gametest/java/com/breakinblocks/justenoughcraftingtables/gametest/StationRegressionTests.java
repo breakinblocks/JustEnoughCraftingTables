@@ -1,5 +1,6 @@
 package com.breakinblocks.justenoughcraftingtables.gametest;
 
+import com.breakinblocks.justenoughcraftingtables.JustEnoughCraftingTables;
 import com.breakinblocks.justenoughcraftingtables.common.blockentity.StationBlockEntity;
 import com.breakinblocks.justenoughcraftingtables.gametest.TestItemStorage;
 import com.breakinblocks.justenoughcraftingtables.integration.RecipeFill;
@@ -20,9 +21,11 @@ import com.mojang.serialization.Lifecycle;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,18 +37,24 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.VarInt;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -159,6 +168,41 @@ public final class StationRegressionTests {
             helper.assertTrue(!menu.verifyResult(), "Removed recipe passed verification");
             menu.clicked(StationMenu.RESULT_SLOT, 0, ContainerInput.PICKUP, player);
             helper.assertTrue(menu.getCarried().isEmpty() && station.getGridItem(0).is(Items.OAK_LOG), "Removed recipe was crafted");
+        } finally {
+            replaceRecipes(manager, original);
+        }
+        finish(helper, player, menu);
+    }
+
+    public static void changingResultCanBeCrafted(GameTestHelper helper) {
+        StationBlockEntity station = station(helper);
+        station.setGridItem(0, new ItemStack(Items.DIAMOND));
+        ServerPlayer player = player(helper);
+        RecipeManager manager = helper.getLevel().getServer().getRecipeManager();
+        List<RecipeHolder<?>> original = List.copyOf(manager.getRecipes());
+        AtomicInteger assemblies = new AtomicInteger();
+        ShapelessRecipe changing = new ShapelessRecipe(new Recipe.CommonInfo(false), new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, ""),
+                new ItemStackTemplate(Items.STICK), List.of(Ingredient.of(Items.DIAMOND))) {
+            @Override
+            public ItemStack assemble(CraftingInput input) {
+                ItemStack out = super.assemble(input);
+                out.set(DataComponents.CUSTOM_NAME, Component.literal("assembly-" + assemblies.incrementAndGet()));
+                return out;
+            }
+        };
+        List<RecipeHolder<?>> recipes = new ArrayList<>(original);
+        recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, JustEnoughCraftingTables.id("changing_result")), changing));
+        replaceRecipes(manager, recipes);
+        StationMenu menu;
+        try {
+            menu = new StationMenu(1, player.getInventory(), station);
+            helper.assertTrue(menu.resultStack().is(Items.STICK), "Changing recipe setup failed");
+            menu.clicked(StationMenu.RESULT_SLOT, 0, ContainerInput.PICKUP, player);
+            helper.assertTrue(menu.getCarried().is(Items.STICK) && station.isGridEmpty(), "Changing result could not be picked up");
+            menu.setCarried(ItemStack.EMPTY);
+            station.setGridItem(0, new ItemStack(Items.DIAMOND));
+            menu.quickMoveStack(player, StationMenu.RESULT_SLOT);
+            helper.assertTrue(player.getInventory().countItem(Items.STICK) == 1 && station.isGridEmpty(), "Changing result could not be shift-clicked");
         } finally {
             replaceRecipes(manager, original);
         }
