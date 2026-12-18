@@ -8,6 +8,7 @@ base { archivesName = "${archives_base_name}-fabric" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
 sourceSets.main.resources.srcDirs rootProject.file('common/src/main/resources'), rootProject.file('common/src/generated/resources')
+sourceSets.main.resources.exclude '.cache/**'
 
 repositories {
     maven { url = 'https://maven.blamejared.com' }
