@@ -71,6 +71,8 @@ public final class ForgeGameTests {
     @GameTest(template = "empty")
     public static void removedRecipeCannotBeCrafted(GameTestHelper helper) { StationRegressionTests.removedRecipeCannotBeCrafted(helper); }
     @GameTest(template = "empty")
+    public static void changingResultCanBeCrafted(GameTestHelper helper) { StationRegressionTests.changingResultCanBeCrafted(helper); }
+    @GameTest(template = "empty")
     public static void fillUsesSpaceFreedByExtraction(GameTestHelper helper) { StationRegressionTests.fillUsesSpaceFreedByExtraction(helper); }
     @GameTest(template = "empty")
     public static void overlappingIngredientsAreAssigned(GameTestHelper helper) { StationRegressionTests.overlappingIngredientsAreAssigned(helper); }
