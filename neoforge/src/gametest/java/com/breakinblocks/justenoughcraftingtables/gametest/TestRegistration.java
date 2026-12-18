@@ -37,6 +37,7 @@ public final class TestRegistration {
             registry.register(JustEnoughCraftingTables.id("locked_chest_is_not_exposed"), StationRegressionTests::lockedChestIsNotExposed);
             registry.register(JustEnoughCraftingTables.id("spectator_leaves_loot_ungenerated"), StationRegressionTests::spectatorLeavesLootUngenerated);
             registry.register(JustEnoughCraftingTables.id("removed_recipe_cannot_be_crafted"), StationRegressionTests::removedRecipeCannotBeCrafted);
+            registry.register(JustEnoughCraftingTables.id("changing_result_can_be_crafted"), StationRegressionTests::changingResultCanBeCrafted);
             registry.register(JustEnoughCraftingTables.id("fill_uses_space_freed_by_extraction"), StationRegressionTests::fillUsesSpaceFreedByExtraction);
             registry.register(JustEnoughCraftingTables.id("overlapping_ingredients_are_assigned"), StationRegressionTests::overlappingIngredientsAreAssigned);
             registry.register(JustEnoughCraftingTables.id("summary_dictionary_stays_bounded"), StationRegressionTests::summaryDictionaryStaysBounded);

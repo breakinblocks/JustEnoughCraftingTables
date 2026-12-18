@@ -84,6 +84,8 @@ public final class FabricGameTests {
     @GameTest(maxTicks = 200)
     public void removed_recipe_cannot_be_crafted(GameTestHelper helper) { StationRegressionTests.removedRecipeCannotBeCrafted(helper); }
     @GameTest(maxTicks = 200)
+    public void changing_result_can_be_crafted(GameTestHelper helper) { StationRegressionTests.changingResultCanBeCrafted(helper); }
+    @GameTest(maxTicks = 200)
     public void fill_uses_space_freed_by_extraction(GameTestHelper helper) { StationRegressionTests.fillUsesSpaceFreedByExtraction(helper); }
     @GameTest(maxTicks = 200)
     public void overlapping_ingredients_are_assigned(GameTestHelper helper) { StationRegressionTests.overlappingIngredientsAreAssigned(helper); }
